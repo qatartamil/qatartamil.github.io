@@ -2,46 +2,175 @@
 <html lang="ta">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>கத்தார் தமிழ்</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>கத்தார் தமிழ் | கத்தாரில் வாழும் தமிழர்களுக்கான தளம்</title>
+<meta name="description" content="கத்தாரில் வாழும் தமிழர்களுக்கான இலவச தளம்: QAR - INR மாற்று விகிதம், தொழுகை நேரம், பயனுள்ள அதிகாரப்பூர்வ இணைப்புகள்.">
+<meta name="theme-color" content="#8A1538">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-body{font-family:sans-serif;max-width:480px;margin:0 auto;padding:16px;background:#fafafa;color:#222}
-h1{font-size:26px;margin-bottom:4px}
-.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;margin-top:16px}
-.rate{font-size:32px;font-weight:bold;color:#0a7a3d}
-input{font-size:18px;padding:8px;width:100%;box-sizing:border-box;margin-top:8px}
-small{color:#666}
+:root{--maroon:#8A1538;--deep:#5E0E26;--gold:#E8C77A;--ink:#1F1A1B;--muted:#5A5256;--tint:#F7E8EC;--sand:#F7F0EC;--border:#E8DDE0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Tamil',system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.7}
+a{color:var(--maroon)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--maroon);text-decoration:none;font-size:18px}
+.logo i{width:36px;height:36px;border-radius:50%;background:var(--maroon);color:var(--gold);display:grid;place-items:center;font-style:normal}
+nav a{margin-left:16px;text-decoration:none;font-weight:500;font-size:14px;color:var(--ink)}
+nav a:hover{color:var(--maroon)}
+.hero{background:linear-gradient(135deg,var(--deep),var(--maroon));color:#fff;padding:44px 0 56px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(232,199,122,.18) 1.5px,transparent 1.5px);background-size:22px 22px}
+.hero .wrap{position:relative;display:grid;gap:28px;grid-template-columns:1.1fr .9fr;align-items:center}
+.chip{display:inline-block;background:rgba(232,199,122,.18);color:var(--gold);border:1px solid rgba(232,199,122,.5);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:500}
+h1{font-size:34px;line-height:1.35;margin:12px 0 10px;font-weight:800}
+.hero p{color:#f3dfe5;max-width:460px}
+.clock{margin-top:18px;display:inline-flex;gap:12px;align-items:baseline;background:rgba(0,0,0,.22);padding:8px 16px;border-radius:12px}
+.clock b{font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:#f3dfe5}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h2{font-size:17px;color:var(--maroon);margin-bottom:10px}
+.rate{font-size:22px;font-weight:800}
+.row{display:flex;gap:10px;margin-top:12px;align-items:center}
+input{width:100%;padding:10px 12px;font:inherit;border:1.5px solid var(--border);border-radius:10px;font-size:18px}
+input:focus{outline:2px solid var(--gold);border-color:var(--maroon)}
+.res{margin-top:12px;background:var(--tint);border-radius:12px;padding:12px 14px;font-size:24px;font-weight:800;color:var(--maroon)}
+.small{font-size:12.5px;color:var(--muted);margin-top:8px}
+section{padding:34px 0}
+section h2.t{font-size:24px;color:var(--maroon);margin-bottom:4px}
+section .sub{color:var(--muted);margin-bottom:16px}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pr{background:#fff;border:1px solid var(--border);border-radius:14px;text-align:center;padding:14px 6px}
+.pr small{display:block;color:var(--muted);font-size:13px}
+.pr b{font-size:20px;font-variant-numeric:tabular-nums}
+.pr.next{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.pr.next small{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.link{display:block;background:#fff;border:1px solid var(--border);border-left:5px solid var(--maroon);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.link:hover{box-shadow:0 6px 18px rgba(138,21,56,.15)}
+.link b{display:block;color:var(--maroon)}
+.link span{font-size:13.5px;color:var(--muted)}
+.soon{background:var(--tint);border:1px dashed var(--maroon);border-radius:14px;padding:18px;color:var(--deep)}
+.soon ul{margin:8px 0 0 20px}
+.warn{background:#FFF4D6;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:14px}
+footer{background:var(--deep);color:#e9cfd6;padding:26px 0;font-size:13.5px;margin-top:20px}
+footer a{color:var(--gold)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}h1{font-size:27px}.prayers{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px;font-size:13px}}
 </style>
 </head>
 <body>
-<h1>கத்தார் தமிழ்</h1>
-<p>கத்தாரில் வாழும் தமிழர்களுக்கான தளம்</p>
-<div class="card">
-<h2>பணப் பரிமாற்ற விகிதம்</h2>
-<p>1 QAR = <span class="rate" id="rate">...</span> INR</p>
-<label>ரியால் (QAR):</label>
-<input id="qar" type="number" value="100" min="0">
-<p>இந்திய ரூபாய்: <b id="inr">...</b></p>
-<small id="note">ஏற்றுகிறது...</small>
-</div>
+<header><div class="wrap bar">
+  <a class="logo" href="#"><i>த</i> கத்தார் தமிழ்</a>
+  <nav><a href="#money">பணம்</a><a href="#today">இன்று</a><a href="#links">இணைப்புகள்</a><a href="#soon">விரைவில்</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="chip">இலவசம் • தமிழில் • கத்தாருக்காக</span>
+    <h1>கத்தாரில் வாழும் தமிழர்களுக்கான தளம்</h1>
+    <p>ஊருக்குப் பணம் அனுப்பும் முன் இன்றைய விகிதம், தொழுகை நேரம், அதிகாரப்பூர்வ இணைப்புகள் - எல்லாம் ஓரிடத்தில்.</p>
+    <div class="clock"><b id="clk">--:--:--</b><span id="dt">கத்தார் நேரம்</span></div>
+  </div>
+  <div class="card" id="money">
+    <h2>QAR → INR மாற்றி</h2>
+    <div class="rate" id="rate">ஏற்றுகிறது…</div>
+    <div class="row"><input id="qar" type="number" min="0" value="100" inputmode="decimal" aria-label="கத்தார் ரியால்"><b>QAR</b></div>
+    <div class="res" id="inr">--</div>
+    <p class="small" id="note">இது சந்தை விகிதம். வங்கி / பணப் பரிமாற்ற நிறுவனங்களின் விகிதம் சற்று மாறுபடும்.</p>
+  </div>
+</div></div>
+
+<section id="today"><div class="wrap">
+  <h2 class="t">இன்றைய தொழுகை நேரம் - தோஹா</h2>
+  <p class="sub" id="psub">கத்தார் நேரப்படி</p>
+  <div class="prayers" id="prayers"></div>
+  <p class="small">நேரங்கள் AlAdhan சேவையின் கணக்கீட்டு முறையில் பெறப்பட்டவை. சில நிமிட வேறுபாடு இருக்கலாம்; உங்கள் பள்ளிவாசல் அறிவிப்பையும் பாருங்கள்.</p>
+</div></section>
+
+<section id="links" style="background:#fff"><div class="wrap">
+  <h2 class="t">பயனுள்ள அதிகாரப்பூர்வ இணைப்புகள்</h2>
+  <p class="sub">அரசு மற்றும் தூதரகத் தளங்கள் - நேரடியாக.</p>
+  <div class="grid">
+    <a class="link" href="https://indianembassyqatar.gov.in" target="_blank" rel="noopener"><b>இந்தியத் தூதரகம், தோஹா</b><span>கடவுச்சீட்டு, விசா, OCI, சமூக நலன். வெள்ளி/சனி மூடப்படும்.</span></a>
+    <a class="link" href="https://hukoomi.gov.qa" target="_blank" rel="noopener"><b>Hukoomi - கத்தார் அரசு இணையதளம்</b><span>அரசு சேவைகளுக்கான அதிகாரப்பூர்வ நுழைவாயில்.</span></a>
+    <a class="link" href="https://www.moi.gov.qa" target="_blank" rel="noopener"><b>உள்துறை அமைச்சகம் (MOI)</b><span>குடியிருப்பு அனுமதி, போக்குவரத்து சேவைகள்.</span></a>
+    <div class="link"><b>அவசர எண்: 999</b><span>போலீஸ், ஆம்புலன்ஸ், தீயணைப்பு - கத்தார் முழுவதும்.</span></div>
+  </div>
+  <p class="small">இந்த இணைப்புகள் அந்தந்த அரசுத் தளங்களுக்குச் செல்கின்றன. சேவை விவரங்களை அங்கே உறுதிசெய்யுங்கள்.</p>
+</div></section>
+
+<section id="soon"><div class="wrap">
+  <h2 class="t">விரைவில் வருகிறது</h2>
+  <p class="sub">இந்தத் தளம் படிப்படியாக வளர்கிறது.</p>
+  <div class="soon">
+    <ul>
+      <li>தங்கம் விலை (கத்தார் ரியாலில்)</li>
+      <li>கத்தார் செய்திகள் - தமிழ் சுருக்கத்துடன்</li>
+      <li>தமிழ்ப் பண்டிகை நாட்காட்டி</li>
+      <li>தமிழ்ப் படங்கள் & நிகழ்வுகள்</li>
+      <li>சரிபார்க்கப்பட்ட வேலை வாய்ப்புகள்</li>
+      <li>சூப்பர் மார்க்கெட் வாராந்திர சலுகை இணைப்புகள்</li>
+    </ul>
+  </div>
+  <div class="warn" style="margin-top:16px"><b>எச்சரிக்கை:</b> வேலை தருவதாகச் சொல்லிப் பணம் கேட்பவர்களை நம்ப வேண்டாம். உண்மையான வேலைக்கு முன்பணம் தேவையில்லை.</div>
+</div></section>
+
+<footer><div class="wrap">
+  © <span id="yr"></span> கத்தார் தமிழ் (qatartamil.net) • இது ஒரு தனிப்பட்ட சமூகத் தளம்; எந்த அரசு நிறுவனத்துடனும் தொடர்புடையது அல்ல.
+</div></footer>
+
 <script>
-var rate=0;
-function calc(){
-  var q=parseFloat(document.getElementById('qar').value)||0;
-  document.getElementById('inr').textContent=rate?(q*rate).toFixed(2):'...';
-}
-fetch('https://open.er-api.com/v6/latest/QAR')
-.then(function(r){return r.json();})
-.then(function(d){
-  rate=d.rates.INR;
-  document.getElementById('rate').textContent=rate.toFixed(2);
-  document.getElementById('note').textContent='இது சந்தை விகிதம். வங்கி, exchange விகிதம் சற்று வேறுபடும்.';
-  calc();
-})
-.catch(function(){
-  document.getElementById('note').textContent='விகிதத்தை ஏற்ற முடியவில்லை. பிறகு முயலவும்.';
-});
-document.getElementById('qar').addEventListener('input',calc);
+(function(){
+  var TZ='Asia/Qatar';
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  function tick(){
+    var n=new Date();
+    document.getElementById('clk').textContent=n.toLocaleTimeString('en-GB',{timeZone:TZ,hour12:false});
+    document.getElementById('dt').textContent='கத்தார் நேரம் • '+n.toLocaleDateString('ta-IN',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
+  }
+  tick(); setInterval(tick,1000);
+
+  // QAR -> INR
+  var rate=null, qar=document.getElementById('qar');
+  function calc(){
+    if(rate===null) return;
+    var v=parseFloat(qar.value)||0;
+    document.getElementById('inr').textContent='₹ '+(v*rate).toLocaleString('en-IN',{maximumFractionDigits:2});
+  }
+  fetch('https://open.er-api.com/v6/latest/QAR').then(function(r){return r.json()}).then(function(d){
+    rate=d.rates.INR;
+    document.getElementById('rate').textContent='1 QAR = '+rate.toFixed(2)+' INR';
+    calc();
+  }).catch(function(){
+    document.getElementById('rate').textContent='விகிதம் கிடைக்கவில்லை';
+    document.getElementById('inr').textContent='சிறிது நேரம் கழித்து முயலுங்கள்';
+  });
+  qar.addEventListener('input',calc);
+
+  // Prayer times (AlAdhan, method 10 = Qatar)
+  var names=[['Fajr','ஃபஜ்ர்'],['Dhuhr','ளுஹ்ர்'],['Asr','அஸ்ர்'],['Maghrib','மஃரிப்'],['Isha','இஷா']];
+  fetch('https://api.aladhan.com/v1/timingsByCity?city=Doha&country=Qatar&method=10').then(function(r){return r.json()}).then(function(d){
+    var t=d.data.timings, box=document.getElementById('prayers');
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:TZ}));
+    var mins=now.getHours()*60+now.getMinutes(), nextIdx=-1;
+    names.forEach(function(n,i){
+      var p=t[n[0]].split(':'), m=(+p[0])*60+(+p[1]);
+      if(nextIdx<0 && m>mins) nextIdx=i;
+    });
+    if(nextIdx<0) nextIdx=0;
+    names.forEach(function(n,i){
+      var el=document.createElement('div');
+      el.className='pr'+(i===nextIdx?' next':'');
+      el.innerHTML='<small>'+n[1]+(i===nextIdx?' • அடுத்தது':'')+'</small><b>'+t[n[0]].slice(0,5)+'</b>';
+      box.appendChild(el);
+    });
+  }).catch(function(){
+    document.getElementById('prayers').innerHTML='<p class="small">தொழுகை நேரம் இப்போது கிடைக்கவில்லை. சிறிது நேரம் கழித்து முயலுங்கள்.</p>';
+  });
+})();
 </script>
 </body>
 </html>
