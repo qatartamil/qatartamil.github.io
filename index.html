@@ -55,6 +55,12 @@ section .sub{color:var(--muted);margin-bottom:16px}
 .soon{background:var(--tint);border:1px dashed var(--maroon);border-radius:14px;padding:18px;color:var(--deep)}
 .soon ul{margin:8px 0 0 20px}
 .warn{background:#FFF4D6;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:14px}
+.gold{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gd{background:#fff;border:1px solid var(--border);border-radius:14px;text-align:center;padding:14px 6px}
+.gd small{display:block;color:var(--muted);font-size:13px}
+.gd b{font-size:21px;color:var(--maroon);font-variant-numeric:tabular-nums}
+.gd.main{background:var(--maroon);border-color:var(--maroon)}
+.gd.main small{color:var(--gold)}.gd.main b{color:#fff}
 footer{background:var(--deep);color:#e9cfd6;padding:26px 0;font-size:13.5px;margin-top:20px}
 footer a{color:var(--gold)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}h1{font-size:27px}.prayers{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px;font-size:13px}}
@@ -63,7 +69,7 @@ footer a{color:var(--gold)}
 <body>
 <header><div class="wrap bar">
   <a class="logo" href="#"><i>த</i> கத்தார் தமிழ்</a>
-  <nav><a href="#money">பணம்</a><a href="#today">இன்று</a><a href="#links">இணைப்புகள்</a><a href="#soon">விரைவில்</a></nav>
+  <nav><a href="#money">பணம்</a><a href="#gold">தங்கம்</a><a href="#today">இன்று</a><a href="#links">இணைப்புகள்</a><a href="#soon">விரைவில்</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -81,6 +87,13 @@ footer a{color:var(--gold)}
     <p class="small" id="note">இது சந்தை விகிதம். வங்கி / பணப் பரிமாற்ற நிறுவனங்களின் விகிதம் சற்று மாறுபடும்.</p>
   </div>
 </div></div>
+
+<section id="gold" style="background:#fff"><div class="wrap">
+  <h2 class="t">உலகச் சந்தை தங்க விலை - கத்தார் ரியாலில் (நேரலை)</h2>
+  <p class="sub" id="gsub">ஒரு கிராம் - உலகச் சந்தை அடிப்படையில்</p>
+  <div class="gold" id="gold"><p class="small">ஏற்றுகிறது…</p></div>
+  <p class="small">இது உலகச் சந்தை (spot) விலையை 1 USD = 3.64 QAR என்ற நிலையான மாற்று விகிதத்தில் கணக்கிட்ட தோராய மதிப்பு. நகைக்கடை விலையில் செய்கூலி, சேதாரம், வரி சேரும்; அதனால் கடை விலை வேறுபடும். வாங்கும் முன் கடையில் உறுதி செய்யுங்கள்.</p>
+</div></section>
 
 <section id="today"><div class="wrap">
   <h2 class="t">இன்றைய தொழுகை நேரம் - தோஹா</h2>
@@ -106,7 +119,6 @@ footer a{color:var(--gold)}
   <p class="sub">இந்தத் தளம் படிப்படியாக வளர்கிறது.</p>
   <div class="soon">
     <ul>
-      <li>தங்கம் விலை (கத்தார் ரியாலில்)</li>
       <li>கத்தார் செய்திகள் - தமிழ் சுருக்கத்துடன்</li>
       <li>தமிழ்ப் பண்டிகை நாட்காட்டி</li>
       <li>தமிழ்ப் படங்கள் & நிகழ்வுகள்</li>
@@ -171,6 +183,32 @@ footer a{color:var(--gold)}
   }).catch(function(){
     document.getElementById('prayers').innerHTML='<p class="small">தொழுகை நேரம் இப்போது கிடைக்கவில்லை. சிறிது நேரம் கழித்து முயலுங்கள்.</p>';
   });
+})();
+
+(function(){
+  var box=document.getElementById('gold'),prev=null;
+  function load(){
+    fetch('https://xaus.com/api/v1/spot').then(function(r){return r.json();}).then(function(d){
+      var oz=+d.spot_usd_oz;
+      if(!oz||!isFinite(oz)) throw 0;
+      var g24=oz/31.1035*3.64;
+      var rows=[['24 காரட் (தூய)',g24,1],['22 காரட்',g24*22/24,0],['21 காரட்',g24*21/24,0],['18 காரட்',g24*18/24,0]];
+      var arrow=prev===null?'':(g24>prev?' ▲':(g24<prev?' ▼':''));
+      prev=g24;
+      box.innerHTML='';
+      rows.forEach(function(r){
+        var el=document.createElement('div');
+        el.className='gd'+(r[2]?' main':'');
+        el.innerHTML='<small>'+r[0]+'</small><b>'+r[1].toFixed(2)+(r[2]?arrow:'')+'</b><small>QAR / கிராம்</small>';
+        box.appendChild(el);
+      });
+      var t=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Qatar'});
+      document.getElementById('gsub').textContent='1 கிராம் • $'+oz.toFixed(2)+' / அவுன்ஸ் • கடைசியாகப் புதுப்பித்தது '+t+' (தானாக 60 விநாடிக்கு ஒருமுறை)';
+    }).catch(function(){
+      if(prev===null) box.innerHTML='<p class="small">தங்க விலை இப்போது கிடைக்கவில்லை. சிறிது நேரம் கழித்து முயலுங்கள்.</p>';
+    });
+  }
+  load(); setInterval(load,60000);
 })();
 </script>
 </body>
