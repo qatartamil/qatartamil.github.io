@@ -21,7 +21,7 @@ a{color:var(--maroon)}
 header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
 .bar{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--maroon);text-decoration:none;font-size:18px}
-.logo i{width:36px;height:36px;border-radius:50%;background:var(--maroon);color:var(--gold);display:grid;place-items:center;font-style:normal}
+.logo i{flex:0 0 36px;min-width:36px;width:36px;height:36px;border-radius:50%;background:var(--maroon);color:var(--gold);display:grid;place-items:center;font-style:normal}
 nav a{margin-left:16px;text-decoration:none;font-weight:500;font-size:14px;color:var(--ink)}
 nav a:hover{color:var(--maroon)}
 .hero{background:linear-gradient(135deg,var(--deep),var(--maroon));color:#fff;padding:44px 0 56px;position:relative;overflow:hidden}
@@ -30,6 +30,7 @@ nav a:hover{color:var(--maroon)}
 .chip{display:inline-block;background:rgba(232,199,122,.18);color:var(--gold);border:1px solid rgba(232,199,122,.5);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:500}
 h1{font-size:34px;line-height:1.35;margin:12px 0 10px;font-weight:800}
 .hero p{color:#f3dfe5;max-width:460px}
+.hero .card p,.hero .card .small{color:var(--muted);max-width:none}
 .clock{margin-top:18px;display:inline-flex;gap:12px;align-items:baseline;background:rgba(0,0,0,.22);padding:8px 16px;border-radius:12px}
 .clock b{font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums}
 .clock span{font-size:13px;color:#f3dfe5}
