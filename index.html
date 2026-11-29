@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>கத்தார் தமிழ்</title>
+<style>
+body{font-family:sans-serif;max-width:480px;margin:0 auto;padding:16px;background:#fafafa;color:#222}
+h1{font-size:26px;margin-bottom:4px}
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;margin-top:16px}
+.rate{font-size:32px;font-weight:bold;color:#0a7a3d}
+input{font-size:18px;padding:8px;width:100%;box-sizing:border-box;margin-top:8px}
+small{color:#666}
+</style>
+</head>
+<body>
+<h1>கத்தார் தமிழ்</h1>
+<p>கத்தாரில் வாழும் தமிழர்களுக்கான தளம்</p>
+<div class="card">
+<h2>பணப் பரிமாற்ற விகிதம்</h2>
+<p>1 QAR = <span class="rate" id="rate">...</span> INR</p>
+<label>ரியால் (QAR):</label>
+<input id="qar" type="number" value="100" min="0">
+<p>இந்திய ரூபாய்: <b id="inr">...</b></p>
+<small id="note">ஏற்றுகிறது...</small>
+</div>
+<script>
+var rate=0;
+function calc(){
+  var q=parseFloat(document.getElementById('qar').value)||0;
+  document.getElementById('inr').textContent=rate?(q*rate).toFixed(2):'...';
+}
+fetch('https://open.er-api.com/v6/latest/QAR')
+.then(function(r){return r.json();})
+.then(function(d){
+  rate=d.rates.INR;
+  document.getElementById('rate').textContent=rate.toFixed(2);
+  document.getElementById('note').textContent='இது சந்தை விகிதம். வங்கி, exchange விகிதம் சற்று வேறுபடும்.';
+  calc();
+})
+.catch(function(){
+  document.getElementById('note').textContent='விகிதத்தை ஏற்ற முடியவில்லை. பிறகு முயலவும்.';
+});
+document.getElementById('qar').addEventListener('input',calc);
+</script>
+</body>
+</html>
