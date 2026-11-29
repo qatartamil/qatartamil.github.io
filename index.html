@@ -52,6 +52,12 @@ section .sub{color:var(--muted);margin-bottom:16px}
 .link:hover{box-shadow:0 6px 18px rgba(138,21,56,.15)}
 .link b{display:block;color:var(--maroon)}
 .link span{font-size:13.5px;color:var(--muted)}
+.link{display:flex;align-items:center;gap:14px;border-left-color:var(--c,var(--maroon))}
+.link .ic{flex:0 0 auto;width:54px;height:54px;border-radius:16px;background:var(--bg,#F7E8EC);display:grid;place-items:center;font-style:normal;font-size:28px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.08)}
+.link b{color:var(--c,var(--maroon))}
+.link:hover .ic{transform:scale(1.12) rotate(-6deg)}
+.link .ic{transition:transform .25s ease}
+
 .soon{background:var(--tint);border:1px dashed var(--maroon);border-radius:14px;padding:18px;color:var(--deep)}
 .soon ul{margin:8px 0 0 20px}
 .warn{background:#FFF4D6;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:14px}
@@ -129,13 +135,13 @@ footer a{color:var(--gold)}
   <h2 class="t">பயனுள்ள அதிகாரப்பூர்வ இணைப்புகள்</h2>
   <p class="sub">அரசு மற்றும் தூதரகத் தளங்கள் - நேரடியாக.</p>
   <div class="grid">
-    <a class="link" href="https://indianembassyqatar.gov.in" target="_blank" rel="noopener"><b>இந்தியத் தூதரகம், தோஹா</b><span>கடவுச்சீட்டு, விசா, OCI, சமூக நலன். வெள்ளி/சனி மூடப்படும்.</span></a>
-    <a class="link" href="https://hukoomi.gov.qa" target="_blank" rel="noopener"><b>Hukoomi - கத்தார் அரசு இணையதளம்</b><span>அரசு சேவைகளுக்கான அதிகாரப்பூர்வ நுழைவாயில்.</span></a>
-    <a class="link" href="https://www.moi.gov.qa" target="_blank" rel="noopener"><b>உள்துறை அமைச்சகம் (MOI)</b><span>குடியிருப்பு அனுமதி, போக்குவரத்து சேவைகள்.</span></a>
-    <a class="link" href="/festivals.html"><b>பண்டிகை நாட்காட்டி & விடுமுறைகள்</b><span>மார்கழி, பொங்கல், தைப்பூசம், தமிழ்ப் புத்தாண்டு, கத்தார் விடுமுறைகள்.</span></a>
-    <a class="link" href="/offers.html"><b>சூப்பர் மார்க்கெட் ஆஃபர்கள்</b><span>LuLu, Carrefour, Family Food Centre, Rawabi ஆஃபர் பக்கங்கள்.</span></a>
-    <a class="link" href="/jobs.html"><b>வேலை மோசடிகளைத் தவிர்க்க</b><span>போலி ஏஜெண்டுகளை அடையாளம் காண்பது, சரிபார்க்கும் வழிகள்.</span></a>
-    <div class="link"><b>அவசர எண்: 999</b><span>போலீஸ், ஆம்புலன்ஸ், தீயணைப்பு - கத்தார் முழுவதும்.</span></div>
+    <a class="link" style="--c:#1F5FA8;--bg:#E6EFFA" href="https://indianembassyqatar.gov.in" target="_blank" rel="noopener"><i class="ic">🛂</i><div class="tx"><b>இந்தியத் தூதரகம், தோஹா</b><span>கடவுச்சீட்டு, விசா, OCI, சமூக நலன். வெள்ளி/சனி மூடப்படும்.</span></div></a>
+    <a class="link" style="--c:#8A1538;--bg:#F7E8EC" href="https://hukoomi.gov.qa" target="_blank" rel="noopener"><i class="ic">🏛️</i><div class="tx"><b>Hukoomi - கத்தார் அரசு இணையதளம்</b><span>அரசு சேவைகளுக்கான அதிகாரப்பூர்வ நுழைவாயில்.</span></div></a>
+    <a class="link" style="--c:#2F6B4F;--bg:#E4F2EA" href="https://www.moi.gov.qa" target="_blank" rel="noopener"><i class="ic">🪪</i><div class="tx"><b>உள்துறை அமைச்சகம் (MOI)</b><span>குடியிருப்பு அனுமதி, போக்குவரத்து சேவைகள்.</span></div></a>
+    <a class="link" style="--c:#B8651B;--bg:#FCEBD6" href="/festivals.html"><i class="ic">🪔</i><div class="tx"><b>பண்டிகை நாட்காட்டி & விடுமுறைகள்</b><span>மார்கழி, பொங்கல், தைப்பூசம், தமிழ்ப் புத்தாண்டு, கத்தார் விடுமுறைகள்.</span></div></a>
+    <a class="link" style="--c:#C23B22;--bg:#FBE4DF" href="/offers.html"><i class="ic">🛒</i><div class="tx"><b>சூப்பர் மார்க்கெட் ஆஃபர்கள்</b><span>LuLu, Carrefour, Family Food Centre, Rawabi ஆஃபர் பக்கங்கள்.</span></div></a>
+    <a class="link" style="--c:#5B3FA0;--bg:#ECE6F8" href="/jobs.html"><i class="ic">💼</i><div class="tx"><b>வேலை மோசடிகளைத் தவிர்க்க</b><span>போலி ஏஜெண்டுகளை அடையாளம் காண்பது, சரிபார்க்கும் வழிகள்.</span></div></a>
+    <div class="link" style="--c:#B3261E;--bg:#FDE7E5"><i class="ic">🚨</i><div class="tx"><b>அவசர எண்: 999</b><span>போலீஸ், ஆம்புலன்ஸ், தீயணைப்பு - கத்தார் முழுவதும்.</span></div></div>
   </div>
   <p class="small">இந்த இணைப்புகள் அந்தந்த அரசுத் தளங்களுக்குச் செல்கின்றன. சேவை விவரங்களை அங்கே உறுதிசெய்யுங்கள்.</p>
 </div></section>
