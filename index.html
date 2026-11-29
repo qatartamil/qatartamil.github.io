@@ -91,7 +91,7 @@ footer a{color:var(--gold)}
 <section id="gold" style="background:#fff"><div class="wrap">
   <h2 class="t">உலகச் சந்தை தங்க விலை - கத்தார் ரியாலில் (நேரலை)</h2>
   <p class="sub" id="gsub">ஒரு கிராம் - உலகச் சந்தை அடிப்படையில்</p>
-  <div class="gold" id="gold"><p class="small">ஏற்றுகிறது…</p></div>
+  <div class="gold" id="goldbox"><p class="small">ஏற்றுகிறது…</p></div>
   <p class="small">இது உலகச் சந்தை (spot) விலையை 1 USD = 3.64 QAR என்ற நிலையான மாற்று விகிதத்தில் கணக்கிட்ட தோராய மதிப்பு. நகைக்கடை விலையில் செய்கூலி, சேதாரம், வரி சேரும்; அதனால் கடை விலை வேறுபடும். வாங்கும் முன் கடையில் உறுதி செய்யுங்கள்.</p>
 </div></section>
 
@@ -186,7 +186,7 @@ footer a{color:var(--gold)}
 })();
 
 (function(){
-  var box=document.getElementById('gold'),prev=null;
+  var box=document.getElementById('goldbox'),prev=null;
   function load(){
     fetch('https://xaus.com/api/v1/spot').then(function(r){return r.json();}).then(function(d){
       var oz=+d.spot_usd_oz;
