@@ -61,6 +61,28 @@ section .sub{color:var(--muted);margin-bottom:16px}
 .gd b{font-size:21px;color:var(--maroon);font-variant-numeric:tabular-nums}
 .gd.main{background:var(--maroon);border-color:var(--maroon)}
 .gd.main small{color:var(--gold)}.gd.main b{color:#fff}
+
+/* ---- 3D look ---- */
+body{background:linear-gradient(180deg,#fbf5f2,#f7f0ec)}
+.hero{box-shadow:inset 0 -30px 60px rgba(0,0,0,.25)}
+.card,.gd,.pr,.link{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
+.card{box-shadow:0 2px 0 #fff inset,0 18px 40px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.15)}
+.gd,.pr{box-shadow:0 1px 0 #fff inset,0 6px 0 rgba(138,21,56,.10),0 12px 22px rgba(94,14,38,.12)}
+.gd.main,.pr.next{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 0 #5E0E26,0 14px 26px rgba(94,14,38,.45)}
+.gd:hover,.pr:hover,.link:hover{transform:translateY(-6px) rotateX(6deg)}
+.link{box-shadow:0 5px 0 rgba(138,21,56,.12),0 10px 20px rgba(0,0,0,.08)}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.coinwrap{perspective:700px;flex:none;width:92px;height:92px;display:grid;place-items:center}
+.coin{position:relative;width:76px;height:76px;transform-style:preserve-3d;animation:spin 7s linear infinite}
+.coin i{position:absolute;inset:0;border-radius:50%;background:#B8892B}
+.coin i.f,.coin i.b{background:radial-gradient(circle at 30% 28%,#fff3c4,#E8C77A 40%,#B8892B 85%);border:3px solid #D4A646;display:grid;place-items:center;font-style:normal;font-weight:800;color:#7a4f0c;font-size:26px;backface-visibility:hidden;box-shadow:inset 0 0 12px rgba(122,79,12,.35)}
+.coin i.b{transform:rotateY(180deg) translateZ(5px);font-size:13px}
+.coin i.f{transform:translateZ(5px)}
+.coin i.e0{transform:translateZ(-4px)}.coin i.e1{transform:translateZ(-2px)}.coin i.e2{transform:translateZ(0)}.coin i.e3{transform:translateZ(2px)}.coin i.e4{transform:translateZ(4px)}
+.coinwrap:after{content:"";position:absolute;bottom:2px;width:60px;height:10px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.3),transparent 70%)}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.coin{animation:none}.gd:hover,.pr:hover,.link:hover{transform:none}}
+@media(max-width:760px){.coinwrap{width:64px;height:64px}.coin{width:52px;height:52px}.coin i.f{font-size:18px}.coin i.b{font-size:9px}}
 footer{background:var(--deep);color:#e9cfd6;padding:26px 0;font-size:13.5px;margin-top:20px}
 footer a{color:var(--gold)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}h1{font-size:27px}.prayers{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px;font-size:13px}}
@@ -89,8 +111,9 @@ footer a{color:var(--gold)}
 </div></div>
 
 <section id="gold" style="background:#fff"><div class="wrap">
-  <h2 class="t">உலகச் சந்தை தங்க விலை - கத்தார் ரியாலில் (நேரலை)</h2>
-  <p class="sub" id="gsub">ஒரு கிராம் - உலகச் சந்தை அடிப்படையில்</p>
+  <div class="ghead"><div><h2 class="t">உலகச் சந்தை தங்க விலை - கத்தார் ரியாலில் (நேரலை)</h2>
+  <p class="sub" id="gsub">ஒரு கிராம் - உலகச் சந்தை அடிப்படையில்</p></div>
+  <div class="coinwrap" aria-hidden="true"><div class="coin"><i class="e0"></i><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="f">Au</i><i class="b">QATAR</i></div></div></div>
   <div class="gold" id="goldbox"><p class="small">ஏற்றுகிறது…</p></div>
   <p class="small">இது உலகச் சந்தை (spot) விலையை 1 USD = 3.64 QAR என்ற நிலையான மாற்று விகிதத்தில் கணக்கிட்ட தோராய மதிப்பு. நகைக்கடை விலையில் செய்கூலி, சேதாரம், வரி சேரும்; அதனால் கடை விலை வேறுபடும். வாங்கும் முன் கடையில் உறுதி செய்யுங்கள்.</p>
 </div></section>
@@ -209,6 +232,19 @@ footer a{color:var(--gold)}
     });
   }
   load(); setInterval(load,60000);
+})();
+
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(hover:none)').matches) return;
+  document.addEventListener('pointermove',function(e){
+    var el=e.target.closest&&e.target.closest('.card,.gd,.pr,.link');
+    document.querySelectorAll('.tilt').forEach(function(x){if(x!==el){x.classList.remove('tilt');x.style.transform='';}});
+    if(!el) return;
+    var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+    el.classList.add('tilt');
+    el.style.transform='perspective(700px) translateY(-6px) rotateX('+(-py*10).toFixed(1)+'deg) rotateY('+(px*12).toFixed(1)+'deg)';
+  });
+  document.addEventListener('pointerleave',function(){document.querySelectorAll('.tilt').forEach(function(x){x.classList.remove('tilt');x.style.transform='';});});
 })();
 </script>
 </body>
