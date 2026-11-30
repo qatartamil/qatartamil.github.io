@@ -91,6 +91,13 @@ body{background:linear-gradient(180deg,#fbf5f2,#f7f0ec)}
 .coin i.e0{transform:translateZ(-4px)}.coin i.e1{transform:translateZ(-2px)}.coin i.e2{transform:translateZ(0)}.coin i.e3{transform:translateZ(2px)}.coin i.e4{transform:translateZ(4px)}
 .coinwrap:after{content:"";position:absolute;bottom:2px;width:60px;height:10px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.3),transparent 70%)}
 @keyframes spin{to{transform:rotateY(360deg)}}
+/* tappable cards */
+a.link{position:relative;padding-right:14px}
+a.link::after{content:"பார்க்க ›";flex:0 0 auto;margin-left:auto;align-self:center;background:var(--c,var(--maroon));color:#fff;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+a.link:active{transform:scale(.97)}
+.tapnote{display:inline-block;margin:0 0 14px;background:#FFF4D6;color:#7a4f00;border:1px dashed #D4A646;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+@media(max-width:560px){a.link::after{font-size:12.5px;padding:8px 11px}.link .ic{width:46px;height:46px;font-size:24px}.link{gap:10px}}
+
 @media(prefers-reduced-motion:reduce){.coin{animation:none}.gd:hover,.pr:hover,.link:hover{transform:none}}
 @media(max-width:760px){.coinwrap{width:64px;height:64px}.coin{width:52px;height:52px}.coin i.f{font-size:18px}.coin i.b{font-size:9px}}
 footer{background:var(--deep);color:#e9cfd6;padding:26px 0;font-size:13.5px;margin-top:20px}
@@ -139,6 +146,7 @@ footer a{color:var(--gold)}
 <section id="links" style="background:#fff"><div class="wrap">
   <h2 class="t">பயனுள்ள அதிகாரப்பூர்வ இணைப்புகள்</h2>
   <p class="sub">அரசு மற்றும் தூதரகத் தளங்கள் - நேரடியாக.</p>
+  <div class="tapnote">👆 எந்தக் கட்டத்தையும் அழுத்தினால் அந்தப் பக்கம் திறக்கும்</div>
   <div class="grid">
     <a class="link" style="--c:#1F5FA8;--bg:#E6EFFA" href="https://indianembassyqatar.gov.in" target="_blank" rel="noopener"><i class="ic">🛂</i><div class="tx"><b>இந்தியத் தூதரகம், தோஹா</b><span>கடவுச்சீட்டு, விசா, OCI, சமூக நலன். வெள்ளி/சனி மூடப்படும்.</span></div></a>
     <a class="link" style="--c:#8A1538;--bg:#F7E8EC" href="https://hukoomi.gov.qa" target="_blank" rel="noopener"><i class="ic">🏛️</i><div class="tx"><b>Hukoomi - கத்தார் அரசு இணையதளம்</b><span>அரசு சேவைகளுக்கான அதிகாரப்பூர்வ நுழைவாயில்.</span></div></a>
