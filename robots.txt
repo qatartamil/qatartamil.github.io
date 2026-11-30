@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qatartamil.net/sitemap.xml
