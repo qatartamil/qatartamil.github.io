@@ -155,11 +155,30 @@ footer{background:var(--deep);color:#e9cfd6;padding:26px 0;font-size:13.5px;marg
 footer a{color:var(--gold)}
 @media(max-width:760px){.bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px}.logo{white-space:nowrap}nav{width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px}nav::-webkit-scrollbar{display:none}nav a{margin-left:0;margin-right:16px;display:inline-block}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}h1{font-size:27px}.prayers{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px;font-size:13px}}
+
+/* 3D logo + sea */
+.logo{perspective:600px}
+.logo i{animation:coin3d 5s linear infinite;transform-style:preserve-3d;transform-origin:50% 50%}
+@keyframes coin3d{0%{transform:rotateY(0)}50%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.logo .lt{display:inline-block;margin-left:10px;font-size:20px;letter-spacing:.3px;color:var(--maroon);
+ text-shadow:0 1px 0 #b7506b,0 2px 0 #a23556,0 3px 0 #8a1538,0 4px 0 #6c0f2a,0 5px 0 #5E0E26,0 9px 10px rgba(0,0,0,.35);
+ transform-origin:50% 100%;animation:boatrock 4.5s ease-in-out infinite}
+@keyframes boatrock{0%,100%{transform:rotate(-2.2deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(-3px)}}
+.sea{position:absolute;left:0;right:0;bottom:30px;height:52px;overflow:hidden;pointer-events:none;z-index:1}
+.sea .w{position:absolute;left:0;bottom:0;width:200%;height:30px;animation:wave 9s linear infinite}
+.sea .w2{bottom:-6px;animation-duration:6s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-50%)}}
+.ship{position:absolute;bottom:12px;left:-90px;animation:sail 26s linear infinite}
+.ship .rock{transform-origin:50% 90%;animation:shiprock 3s ease-in-out infinite}
+@keyframes sail{to{transform:translateX(calc(100vw + 180px))}}
+@keyframes shiprock{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-4px)}}
+@media(max-width:560px){.logo .lt{font-size:17px}.ship svg{width:56px;height:42px}.sea{bottom:22px}}
+@media(prefers-reduced-motion:reduce){.logo i,.logo .lt,.sea .w,.ship,.ship .rock{animation:none}.ship{left:70%}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="logo" href="#"><i>த</i> கத்தார் தமிழ்</a>
+  <a class="logo" href="#"><i>த</i><span class="lt">கத்தார் தமிழ்</span></a>
   <nav><a href="#money">பணம்</a><a href="#gold">தங்கம்</a><a href="#today">இன்று</a><a href="#weather">வானிலை</a><a href="#links">இணைப்புகள்</a><a href="#soon">விரைவில்</a></nav>
 </div></header>
 
@@ -179,7 +198,12 @@ footer a{color:var(--gold)}
     <div class="res" id="inr">--</div>
     <p class="small" id="note">இது சந்தை விகிதம். வங்கி / பணப் பரிமாற்ற நிறுவனங்களின் விகிதம் சற்று மாறுபடும்.</p>
   </div>
-</div><svg class="sky" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F0EC" d="M0 80V52h60V40h18v12h40V30h14v22h50V44h30V24l9-14 9 14v28h42V38h26v14h60V20h10v-8h4v8h10v32h50V42h34v10h56V34h20v18h46V26h6V12h4v14h6v26h44V44h38v8h60V36h16v16h40V28h12V14h4v14h12v24h48V46h36v6h52V38h24v14h60V30h8V16h4v14h8v22h40V44h30v8h44V40h18v12h56V34h12v18h42v28z" opacity=".95"/><path fill="#E8C77A" opacity=".25" d="M0 80V60h80V50h30v10h70V46h18v14h90V52h40v8h100V44h22v16h110V50h30v10h120V48h16v12h130V54h40v6h110V46h20v14h120V52h30v8h100V56h50v24z"/></svg></div>
+</div><div class="sea" aria-hidden="true">
+  <svg class="w w1" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="rgba(232,199,122,.35)" d="M0 20q50-18 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V40H0z"/></svg>
+  <div class="ship"><div class="rock"><svg viewBox="0 0 120 90" width="76" height="57"><path d="M58 6v52" stroke="#5E0E26" stroke-width="3"/><path d="M60 8c26 8 38 26 40 44H60z" fill="#FFF4D6"/><path d="M56 14c-16 6-26 20-28 38h28z" fill="#E8C77A"/><path d="M10 60h100c-6 16-18 24-34 24H44C28 84 16 76 10 60z" fill="#8A1538"/><path d="M14 64h92" stroke="#E8C77A" stroke-width="3"/></svg></div></div>
+  <svg class="w w2" viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="rgba(255,255,255,.22)" d="M0 24q50-18 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V40H0z"/></svg>
+</div>
+<svg class="sky" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F0EC" d="M0 80V52h60V40h18v12h40V30h14v22h50V44h30V24l9-14 9 14v28h42V38h26v14h60V20h10v-8h4v8h10v32h50V42h34v10h56V34h20v18h46V26h6V12h4v14h6v26h44V44h38v8h60V36h16v16h40V28h12V14h4v14h12v24h48V46h36v6h52V38h24v14h60V30h8V16h4v14h8v22h40V44h30v8h44V40h18v12h56V34h12v18h42v28z" opacity=".95"/><path fill="#E8C77A" opacity=".25" d="M0 80V60h80V50h30v10h70V46h18v14h90V52h40v8h100V44h22v16h110V50h30v10h120V48h16v12h130V54h40v6h110V46h20v14h120V52h30v8h100V56h50v24z"/></svg></div>
 
 <section id="gold" style="background:#fff"><div class="wrap">
   <div class="ghead"><div><h2 class="t gt">🪙 தங்க விலை <small>கத்தார் ரியாலில் • நேரலை</small></h2>
